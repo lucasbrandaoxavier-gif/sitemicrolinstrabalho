@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agendamento de Matrícula | Microlins Serro/MG</title>
+  <meta name="description" content="Agende sua matrícula de curso de informática na Microlins Serro/MG pelo WhatsApp. Simples, rápido e 100% mobile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] }, colors: { primary: { DEFAULT: '#0057ff' } } } } };</script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%230057ff' d='M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24Zm-8 56h40a8 8 0 0 1 0 16h-40v84a8 8 0 0 1-16 0v-92a8 8 0 0 1 8-8Z'/%3E%3C/svg%3E"/>
+  <style>
+    html, body { height: 100%; }
+    .glass { backdrop-filter: blur(8px); }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white">
+  <!-- Header / Branding -->
+  <header class="px-4 sm:px-6 py-4 sticky top-0 z-40 bg-slate-900/80 glass border-b border-white/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-primary/20 grid place-items-center ring-1 ring-primary/30">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm1 6v8a1 1 0 0 1-2 0V8a1 1 0 0 1 2 0Z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-white/70">Microlins Serro/MG</p>
+          <h1 class="text-lg sm:text-xl font-bold">Agendamento de Matrícula</h1>
+        </div>
+      </div>
+      <a id="ctaWhats" href="#" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-500/20 ring-1 ring-green-500/40 hover:bg-green-500/30 transition">
+        <i data-lucide="message-circle"></i>
+        <span class="font-medium">Falar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="px-4 sm:px-6 mt-6">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 items-stretch">
+      <div class="p-5 sm:p-6 rounded-3xl bg-white/5 ring-1 ring-white/10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Reserve seu horário <span class="text-primary">em poucos cliques</span></h2>
+        <p class="mt-2 text-white/80">Escolha o curso, data e horário. Você receberá a confirmação pelo WhatsApp.</p>
+        <ul class="mt-4 space-y-2 text-sm text-white/80">
+          <li class="flex items-center gap-2"><span class="w-5 h-5 rounded bg-primary/20 ring-1 ring-primary/40 grid place-items-center">✓</span> Atendimento rápido e personalizado</li>
+          <li class="flex items-center gap-2"><span class="w-5 h-5 rounded bg-primary/20 ring-1 ring-primary/40 grid place-items-center">✓</span> Horários em tempo real (exemplo local)</li>
+          <li class="flex items-center gap-2"><span class="w-5 h-5 rounded bg-primary/20 ring-1 ring-primary/40 grid place-items-center">✓</span> Integração com WhatsApp</li>
+        </ul>
+        <div class="mt-6 p-4 rounded-2xl bg-yellow-400/10 ring-1 ring-yellow-400/30 text-yellow-100 text-sm">
+          <strong>Aviso:</strong> este modelo salva horários apenas neste dispositivo (demonstração). Para sincronizar entre vários aparelhos, é preciso publicar com um back-end simples (posso fornecer quando quiser).
+        </div>
+      </div>
+
+      <!-- Card Form -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-white text-slate-900 ring-2 ring-white/10">
+        <form id="formAgendamento" class="space-y-5">
+          <!-- Curso -->
+          <div>
+            <label for="curso" class="block text-sm font-semibold text-slate-700">Curso</label>
+            <select id="curso" class="mt-1 w-full rounded-xl border-slate-300 focus:border-primary focus:ring-primary">
+              <option value="" disabled selected>Selecione um curso</option>
+              <optgroup label="Pacotes">
+                <option>Informática Essencial (Introdução, Windows 11, Word)</option>
+                <option>Produtividade Office (Excel 2021, PowerPoint 2021, Word 2021)</option>
+                <option>Internet & Comunicação (Outlook, Redes Sociais e Apps)</option>
+                <option>Administração (Assist. Adm. Financeira, Vendas, Contábil, Secretariado)</option>
+              </optgroup>
+              <optgroup label="Cursos avulsos">
+                <option>Introdução à Informática</option>
+                <option>Windows 11</option>
+                <option>Word 2021</option>
+                <option>Excel 2021</option>
+                <option>PowerPoint 2021</option>
+                <option>Internet e Redes Sociais</option>
+                <option>Outlook e Internet</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Data -->
+          <div>
+            <label for="data" class="block text-sm font-semibold text-slate-700">Data</label>
+            <input type="date" id="data" class="mt-1 w-full rounded-xl border-slate-300 focus:border-primary focus:ring-primary" />
+          </div>
+
+          <!-- Horários -->
+          <div>
+            <div class="flex items-center justify-between">
+              <label class="block text-sm font-semibold text-slate-700">Horário</label>
+              <div class="text-xs text-slate-500">Duração: <span id="duracaoLabel">30 min</span></div>
+            </div>
+            <div id="gradeHorarios" class="mt-2 grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+            <div class="mt-2 flex items-center gap-2 text-xs text-slate-600">
+              <span class="px-2 py-1 rounded-lg bg-slate-100 border">08:00–12:00</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-100 border">13:00–18:00</span>
+              <span class="px-2 py-1 rounded-lg bg-slate-100 border">Seg–Sáb</span>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <!-- Dados do aluno -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nome" class="block text-sm font-semibold text-slate-700">Nome completo</label>
+              <input id="nome" type="text" class="mt-1 w-full rounded-xl border-slate-300 focus:border-primary focus:ring-primary" placeholder="Seu nome" />
+            </div>
+            <div>
+              <label for="telefone" class="block text-sm font-semibold text-slate-700">WhatsApp</label>
+              <input id="telefone" type="tel" inputmode="tel" class="mt-1 w-full rounded-xl border-slate-300 focus:border-primary focus:ring-primary" placeholder="(38) 9 9999-9999" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="observacoes" class="block text-sm font-semibold text-slate-700">Observações (opcional)</label>
+              <textarea id="observacoes" rows="2" class="mt-1 w-full rounded-xl border-slate-300 focus:border-primary focus:ring-primary" placeholder="Ex.: Tenho disponibilidade apenas à tarde"></textarea>
+            </div>
+          </div>
+
+          <!-- Resumo -->
+          <div id="resumo" class="hidden p-3 rounded-xl bg-slate-50 border text-sm text-slate-700"></div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-blue-700 transition">
+            <i data-lucide="calendar-check"></i>
+            Confirmar agendamento
+          </button>
+          <p class="text-center text-xs text-slate-500">Ao confirmar, você será direcionado para o WhatsApp para concluir.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="px-4 sm:px-6 py-10">
+    <div class="max-w-5xl mx-auto text-center text-sm text-white/60">
+      <p><strong>Microlins Serro/MG</strong> • Fone/WhatsApp: <a class="underline decoration-dotted" href="tel:+55383835411572">(38) 3541-1572</a></p>
+      <p class="mt-2">Endereço e demais informações podem ser inseridas aqui.</p>
+    </div>
+  </footer>
+
+  <!-- Modal simples -->
+  <dialog id="modalOk" class="backdrop:bg-black/50 rounded-2xl p-0 w-[92vw] max-w-md">
+    <div class="p-6 bg-white text-slate-900 rounded-2xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-green-100 grid place-items-center text-green-600">
+          <i data-lucide="check"></i>
+        </div>
+        <h3 class="text-lg font-bold">Agendamento criado!</h3>
+      </div>
+      <p class="mt-2 text-slate-600 text-sm">Enviamos os dados para o WhatsApp. Você também pode adicionar ao seu calendário abaixo.</p>
+      <div class="mt-4 flex flex-col sm:flex-row gap-2">
+        <a id="btnWhatsModal" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition">
+          <i data-lucide="message-circle"></i>
+          Abrir no WhatsApp
+        </a>
+        <a id="btnICS" download class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition">
+          <i data-lucide="calendar"></i>
+          Salvar .ics
+        </a>
+      </div>
+      <form method="dialog" class="mt-4 flex justify-center">
+        <button class="px-4 py-2 text-sm rounded-lg bg-slate-100 hover:bg-slate-200">Fechar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    // ==========================
+    // CONFIGURAÇÕES DO NEGÓCIO
+    // ==========================
+    const BUSINESS_NAME = 'Microlins Serro/MG';
+    const WHATSAPP_NUMBER = '553835411572'; // somente dígitos, DDI+DDD+número
+    const DURATION_MIN = 30; // duração padrão do atendimento, em minutos
+    const WORKING_DAYS = [1,2,3,4,5,6]; // 0=Domingo ... 6=Sábado (atende seg-sáb)
+    const MORNING = { start: '08:00', end: '12:00' };
+    const AFTERNOON = { start: '13:00', end: '18:00' };
+
+    // ==========================
+    // UTILITÁRIOS
+    // ==========================
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function toMinutes(hhmm){
+      const [h,m] = hhmm.split(':').map(Number); return h*60+m;
+    }
+    function toHHMM(min){
+      const h = String(Math.floor(min/60)).padStart(2,'0');
+      const m = String(min%60).padStart(2,'0');
+      return `${h}:${m}`;
+    }
+    function isWorkingDay(date){
+      const wd = date.getDay();
+      return WORKING_DAYS.includes(wd);
+    }
+    function getSlotsForDate(date){
+      const blocks = [MORNING, AFTERNOON];
+      const slots = [];
+      blocks.forEach(b => {
+        for(let t = toMinutes(b.start); t <= toMinutes(b.end)-DURATION_MIN; t += DURATION_MIN){
+          slots.push(toHHMM(t));
+        }
+      });
+      return slots;
+    }
+    function storageKey(dateISO){
+      return `agendamentos:${dateISO}`; // ex.: agendamentos:2025-08-14
+    }
+    function loadBooked(dateISO){
+      try { return JSON.parse(localStorage.getItem(storageKey(dateISO))||'[]'); } catch { return []; }
+    }
+    function saveBooked(dateISO, list){
+      localStorage.setItem(storageKey(dateISO), JSON.stringify(list));
+    }
+
+    function makeWhatsLink(data){
+      const msg = [
+        `*${BUSINESS_NAME}* - Agendamento de Matrícula`,
+        `*Aluno:* ${data.nome}`,
+        `*Curso:* ${data.curso}`,
+        `*Data:* ${data.dataBR}`,
+        `*Horário:* ${data.hora}`,
+        data.telefone ? `*WhatsApp:* ${data.telefone}` : '',
+        data.obs ? `*Obs.:* ${data.obs}` : ''
+      ].filter(Boolean).join('\n');
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      return url;
+    }
+
+    function makeICS({titulo, descricao, inicioISO, fimISO}){
+      const dtStart = inicioISO.replace(/[-:]/g,'').split('.')[0]+'Z';
+      const dtEnd = fimISO.replace(/[-:]/g,'').split('.')[0]+'Z';
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Microlins Serro//Agendamento//PT-BR\nBEGIN:VEVENT\nUID:${crypto.randomUUID()}\nDTSTAMP:${dtStart}\nDTSTART:${dtStart}\nDTEND:${dtEnd}\nSUMMARY:${titulo}\nDESCRIPTION:${descricao}\nEND:VEVENT\nEND:VCALENDAR`;
+      const blob = new Blob([ics], {type:'text/calendar'});
+      return URL.createObjectURL(blob);
+    }
+
+    // ==========================
+    // INICIALIZAÇÃO
+    // ==========================
+    const hoje = new Date();
+    const inputData = $('#data');
+    const inputCurso = $('#curso');
+    const grade = $('#gradeHorarios');
+    const resumo = $('#resumo');
+    const form = $('#formAgendamento');
+    const ctaWhats = $('#ctaWhats');
+
+    // Data mínima = hoje
+    const tzOffsetMs = hoje.getTimezoneOffset()*60*1000;
+    const hojeISO = new Date(Date.now()-tzOffsetMs).toISOString().slice(0,10);
+    inputData.min = hojeISO;
+
+    // Preenche CTA do topo
+    ctaWhats.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+    // Renderiza horários conforme data
+    function renderHorarios(){
+      grade.innerHTML = '';
+      const val = inputData.value;
+      if(!val){
+        grade.innerHTML = '<p class="col-span-full text-sm text-slate-500">Escolha uma data para ver os horários.</p>';
+        return;
+      }
+      const d = new Date(val + 'T00:00:00');
+      if(!isWorkingDay(d)){
+        grade.innerHTML = '<p class="col-span-full text-sm text-amber-600 bg-amber-50 border border-amber-200 p-2 rounded-xl">Data indisponível. Atendemos de segunda a sábado.</p>';
+        return;
+      }
+      const slots = getSlotsForDate(d);
+      const booked = loadBooked(val);
+      slots.forEach(hora=>{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = hora;
+        btn.className = 'px-3 py-2 rounded-xl border text-sm hover:bg-slate-100 data-[sel=true]:bg-slate-900 data-[sel=true]:text-white data-[sel=true]:border-slate-900 disabled:opacity-40 disabled:cursor-not-allowed';
+        if(booked.includes(hora)) btn.disabled = true;
+        btn.addEventListener('click', ()=>{
+          $$('#gradeHorarios button').forEach(el=>el.dataset.sel='false');
+          btn.dataset.sel = 'true';
+          btn.setAttribute('aria-pressed','true');
+          atualizarResumo();
+        });
+        grade.appendChild(btn);
+      });
+    }
+
+    function getSelectedHora(){
+      const sel = $('#gradeHorarios button[data-sel="true"]');
+      return sel ? sel.textContent : '';
+    }
+
+    function atualizarResumo(){
+      const curso = inputCurso.value;
+      const dataISO = inputData.value;
+      const hora = getSelectedHora();
+      if(curso && dataISO && hora){
+        const [y,m,da] = dataISO.split('-');
+        const dataBR = `${da}/${m}/${y}`;
+        resumo.classList.remove('hidden');
+        resumo.innerHTML = `<strong>Resumo:</strong> ${curso} em <strong>${dataBR}</strong> às <strong>${hora}</strong>.`;
+      }
+    }
+
+    inputData.addEventListener('change', ()=>{ renderHorarios(); atualizarResumo(); });
+    inputCurso.addEventListener('change', atualizarResumo);
+
+    // Render inicial
+    renderHorarios();
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const curso = inputCurso.value;
+      const dataISO = inputData.value;
+      const hora = getSelectedHora();
+      const nome = $('#nome').value.trim();
+      const telefone = $('#telefone').value.trim();
+      const obs = $('#observacoes').value.trim();
+
+      if(!curso){ alert('Selecione um curso.'); return; }
+      if(!dataISO){ alert('Escolha uma data.'); return; }
+      if(!hora){ alert('Selecione um horário.'); return; }
+      if(!nome){ alert('Informe seu nome.'); return; }
+
+      // Marca como reservado localmente
+      const booked = loadBooked(dataISO);
+      if(booked.includes(hora)){
+        alert('Ops! Esse horário acabou de ser reservado. Escolha outro.');
+        renderHorarios();
+        return;
+      }
+      booked.push(hora);
+      saveBooked(dataISO, booked);
+
+      const [y,m,da] = dataISO.split('-').map(Number);
+      const [hh,mm] = hora.split(':').map(Number);
+      const inicio = new Date(y, m-1, da, hh, mm);
+      const fim = new Date(inicio.getTime() + DURATION_MIN*60000);
+
+      const data = {
+        nome,
+        telefone,
+        curso,
+        dataISO,
+        dataBR: `${String(da).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`,
+        hora,
+        obs
+      };
+
+      const whats = makeWhatsLink(data);
+      const icsUrl = makeICS({
+        titulo: `Matrícula: ${curso}`,
+        descricao: `${BUSINESS_NAME} - Matrícula de curso. Aluno: ${nome}.`,
+        inicioISO: new Date(inicio.getTime()-tzOffsetMs).toISOString(),
+        fimISO: new Date(fim.getTime()-tzOffsetMs).toISOString()
+      });
+
+      // Preenche e abre modal
+      $('#btnWhatsModal').href = whats;
+      $('#btnICS').href = icsUrl;
+      $('#modalOk').showModal();
+
+      // Também abre direto o WhatsApp (opcional: comentar se não quiser redirecionar automático)
+      window.open(whats, '_blank');
+    });
+
+    // Ícones
+    window.addEventListener('DOMContentLoaded', ()=>{
+      lucide.createIcons();
+      // Atualiza label de duração
+      document.getElementById('duracaoLabel').textContent = `${DURATION_MIN} min`;
+    });
+  </script>
+</body>
+</html>
